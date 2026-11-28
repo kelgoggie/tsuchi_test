@@ -142,7 +142,7 @@ export default function StudioPage() {
             items={[
               "Our shelves are home to a variety of glazes, acrylic yarn, and an ever-changing rotation of student-made pieces waiting to be glazed, fired, or picked up by their owners.",
             ]}
-            className="col-span-2 md:col-span-1 md:px-6 lg:px-10"
+            className="col-span-2 px-5 pb-2 md:col-span-1 md:px-6 md:pb-0 lg:px-10"
           />
           <div className="relative aspect-[0.9/1] overflow-hidden shadow-md">
             <Image
