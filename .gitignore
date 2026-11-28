@@ -42,3 +42,8 @@ yarn-error.log*
 next-env.d.ts
 
 /app/generated/prisma
+
+# full-size originals of the rebrand photos (the site uses the resized copies in rebrand/web/)
+public/images/rebrand/*.JPG
+public/images/rebrand/*.jpg
+public/images/rebrand/*.jpeg

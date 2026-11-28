@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3ebde;
-  --foreground: #3c3a30;
+  --background: #ffffff;
+  --foreground: #2f4636;
 }
 
 @theme inline {
@@ -10,20 +10,22 @@
   --color-foreground: var(--foreground);
 
   /* tsuchi palette */
-  --color-cream: #f3ebde;
-  --color-paper: #fbf1e6;
-  --color-card: #fff4eb;
-  --color-ink: #1b1a17;
-  --color-olive: #6f7440;
-  --color-sage: #5e5e3c;
-  --color-divider: #ddd3c2;
-  --color-muted: #6b675c;
+  --color-cream: #f3f7f6;
+  --color-paper: #ffffff;
+  --color-card: #f3f7f6;
+  --color-parchment: #f6f2e7; /* warm cream for cards */
+  --color-ink: #2f4636;
+  --color-olive: #648f89;
+  --color-sage: #2f4636;
+  --color-divider: #d5e0de;
+  --color-muted: #2f4636;
 
   --font-sans: var(--font-inter);
   --font-script: var(--font-beth-ellen);
 }
 
 body {
+  overflow-x: clip;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
@@ -112,4 +114,126 @@ body {
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
   background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-size: auto, auto, auto, 220px 220px;
+}
+
+/* Shared content column: the design's proportions (~80% of the screen) on
+   desktop, capped so ultra-wide screens just get white space either side;
+   16px margins on smaller screens. Header and nav stay full-bleed. */
+.site-container {
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .site-container {
+    width: min(80%, 72rem);
+  }
+}
+
+/* Scroll reveal (see components/Reveal.tsx): eases in from below, and eases
+   out upward / downward as it leaves the viewport. Content is only hidden once
+   the script has run (the "reveal-ready" class on <html>), so the page is never
+   blank if scripts fail to load. */
+.reveal {
+  transition:
+    opacity 0.5s ease-in,
+    transform 0.5s ease-in;
+}
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal-ready .reveal.reveal-above {
+  transform: translateY(-24px);
+}
+.reveal-ready .reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Buttons give a quick shake on hover */
+@keyframes btn-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-1.5deg);
+  }
+  40% {
+    transform: translateX(3px) rotate(1.5deg);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+.btn-shake:hover {
+  animation: btn-shake 0.45s ease-in-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shake:hover {
+    animation: none;
+  }
+}
+
+/* Floating cut-out pieces (about section): rise and settle like slow breathing,
+   holding a fixed tilt. --rot / --float-delay are set per item. */
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-16px) scale(1.04) rotate(var(--rot, 0deg));
+  }
+}
+.floaty {
+  transform: rotate(var(--rot, 0deg));
+  animation: float-bob 5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .floaty {
+    animation: none;
+  }
+}
+
+/* Draggable floating pieces (components/FloatingPieces.tsx) */
+.piece {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y; /* phones: vertical swipes still scroll the page */
+}
+@media (pointer: fine) {
+  .piece {
+    touch-action: none;
+  }
+}
+.piece[data-drag="1"] {
+  cursor: grabbing;
+  z-index: 20;
+  position: relative;
+}
+.piece-inner {
+  transition: transform 0.25s ease-out;
+}
+.piece:hover .piece-inner {
+  transform: scale(1.1);
+}
+.piece[data-drag="1"] .piece-inner {
+  transform: scale(1.16);
 }

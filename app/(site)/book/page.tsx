@@ -1,9 +1,5 @@
 import Image from "next/image"
 import Link from "next/link"
-import Header from "@/components/Header"
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
-import ContactSection from "@/components/ContactSection"
 import BookingForm from "@/components/BookingForm"
 import { getWorkshop, WORKSHOPS } from "@/lib/workshops"
 import { capacityFor, getCapacities } from "@/lib/booking"
@@ -21,11 +17,7 @@ export default async function BookPage({
   const caps = await getCapacities()
 
   return (
-    <div className="relative min-h-screen bg-paper">
-      <Navbar />
-      <Header compact />
-
-      <div className="flex min-w-0 flex-col">
+    <>
         <main className="flex-1 px-4 pb-12 pt-8 sm:px-6 md:px-12 md:pt-10 xl:px-20 2xl:px-32">
           <div>
             <Link href="/workshops" className="text-sm text-olive transition hover:opacity-70">
@@ -129,11 +121,6 @@ export default async function BookPage({
             )}
           </div>
         </main>
-
-        <ContactSection />
-
-        <Footer />
-      </div>
-    </div>
+    </>
   )
 }

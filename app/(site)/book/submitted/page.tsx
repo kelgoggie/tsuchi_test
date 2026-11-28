@@ -1,22 +1,14 @@
 import Link from "next/link"
-import Header from "@/components/Header"
-import Navbar from "@/components/Navbar"
-import Footer from "@/components/Footer"
-import ContactSection from "@/components/ContactSection"
 import { PAYMENT_NOTICE } from "@/lib/constants"
 
 export const metadata = { title: "Reservation submitted · Tsuchi Studio" }
 
 export default function BookingSubmittedPage() {
   return (
-    <div className="relative min-h-screen bg-paper">
-      <Navbar />
-      <Header compact />
-
-      <div className="flex min-w-0 flex-col">
+    <>
         <main className="flex-1 px-4 pb-12 pt-8 sm:px-6 md:px-12 md:pt-10 xl:px-20 2xl:px-32">
           <div className="mx-auto max-w-2xl py-10 text-center md:py-16">
-            <h1 className="font-script text-4xl leading-tight md:text-5xl">Reservation Submitted!</h1>
+            <h1 className="font-script text-3xl leading-tight md:text-4xl">Reservation Submitted!</h1>
 
             {/* justified text opens ugly gaps in narrow columns — left-align on phones */}
             <div className="mt-8 space-y-4 text-left text-sm leading-relaxed text-muted sm:text-justify">
@@ -38,11 +30,6 @@ export default function BookingSubmittedPage() {
             </Link>
           </div>
         </main>
-
-        <ContactSection />
-
-        <Footer />
-      </div>
-    </div>
+    </>
   )
 }

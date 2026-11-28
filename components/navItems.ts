@@ -1,15 +1,11 @@
-export type NavItem = { href: string; label: string; icon: string }
+export type NavItem = { href: string; label: string }
 
-// grouped for the desktop sidebar (spacing between groups)
-export const navGroups: NavItem[][] = [
-  [
-    { href: "/home", label: "home", icon: "navbar_home" },
-    { href: "/gallery", label: "gallery", icon: "navbar_gallery" },
-  ],
-  [
-    { href: "/workshops", label: "workshops", icon: "navbar_workshops" },
-  ],
+export const navItems: NavItem[] = [
+  { href: "/home", label: "home" },
+  { href: "/studio", label: "our studio" },
+  { href: "/faqs", label: "FAQs" },
+  { href: "/events", label: "events & studio use" },
+  { href: "/workshops", label: "workshops" },
+  // every page ends with the contact section
+  { href: "#contact", label: "contact us" },
 ]
-
-// flat list for the mobile bar
-export const navItems: NavItem[] = navGroups.flat()
